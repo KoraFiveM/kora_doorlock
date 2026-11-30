@@ -1,5 +1,5 @@
-local H = dofile('../kora_core/test/harness.lua')
-local jsonTools = dofile('../kora_core/test/mocks.lua')
+local H = dofile('test/kora_core_test.lua')('harness.lua')
+local jsonTools = dofile('test/kora_core_test.lua')('mocks.lua')
 local json = { encode = jsonTools.stableEncode, decode = jsonTools.simpleDecode }
 
 local function setup(stored, linked, rateLimit)

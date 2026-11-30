@@ -1,4 +1,4 @@
-local H = dofile('../kora_core/test/harness.lua')
+local H = dofile('test/kora_core_test.lua')('harness.lua')
 
 -- Locale files are flat "key": "value" objects, one entry per line, so they are read line by line.
 local function readFile(path)
