@@ -1,13 +1,12 @@
 fx_version 'cerulean'
 game 'gta5'
-dependency 'kora_lib'
 lua54 'yes'
 
 name 'kora_doorlock'
 provide 'qb-doorlock'
 author 'qbcore2'
 description 'Config-driven, server-authoritative door locks with an in-game creator, built with kora_lib'
-version '0.2.2'
+version '1.0.0'
 
 dependencies {
     'kora_lib',
