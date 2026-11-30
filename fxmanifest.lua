@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'kora_doorlock'
 provide 'qb-doorlock'
-author 'qbcore2'
+author 'Jamie'
 description 'Config-driven, server-authoritative door locks with an in-game creator, built with kora_lib'
 version '1.0.0'
 
