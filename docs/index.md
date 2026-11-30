@@ -30,5 +30,5 @@ Every toggle is decided on the server. The client only sends a request and shows
 
 ## Testing
 
-- `test/run.sh` runs the plain Lua tests in `test/` and `test/smoke/` (it needs a sibling `kora_core` resource for the harness).
+- `.workspace/test/run.sh` runs the plain Lua tests in `.workspace/test/` and `.workspace/test/smoke/` (it needs a sibling `kora_core` resource for the harness).
 - `tests/checklist-housing-and-interiors.feature` holds manual QA scenarios for `kora_qa`, registered with `qa_feature` in `fxmanifest.lua`.

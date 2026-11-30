@@ -300,7 +300,7 @@ exports.kora_doorlock:removeHook(hookId)
 Run the plain-Lua suite from this resource directory (it needs a sibling `kora_core` resource for its test harness):
 
 ```sh
-test/run.sh
+.workspace/test/run.sh
 ```
 
 ## Interaction prompt text

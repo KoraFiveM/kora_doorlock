@@ -21,20 +21,20 @@
       "fxmanifest.lua"
     ],
     "test": [
-      "test/access.lua",
-      "test/doorstate.lua",
-      "test/harness.lua",
-      "test/housing.lua",
-      "test/kora_core_test.lua",
-      "test/locales.lua",
-      "test/ratelimit.lua",
-      "test/smoke/compat.lua"
+      ".workspace/test/access.lua",
+      ".workspace/test/doorstate.lua",
+      ".workspace/test/harness.lua",
+      ".workspace/test/housing.lua",
+      ".workspace/test/kora_core_test.lua",
+      ".workspace/test/locales.lua",
+      ".workspace/test/ratelimit.lua",
+      ".workspace/test/smoke/compat.lua"
     ]
   },
   "exclude": [
     ".git/*",
     ".github/*",
-    ".standards/*",
+    ".workspace/standards/*",
     "node_modules/*",
     "**/node_modules/*",
     "vendor/*",
