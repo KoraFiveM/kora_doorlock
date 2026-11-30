@@ -1,4 +1,4 @@
-local H = dofile('test/kora_core_test.lua')('harness.lua')
+local H = dofile('.workspace/test/kora_core_test.lua')('harness.lua')
 
 -- Loads client/main.lua with stubbed natives. The chunk is extended to return its
 -- local pickDoor/doors so the test can drive them without the game loop.

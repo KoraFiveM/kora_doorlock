@@ -1,4 +1,4 @@
-local H = dofile('test/kora_core_test.lua')('harness.lua')
+local H = dofile('.workspace/test/kora_core_test.lua')('harness.lua')
 vector3 = function(x, y, z) return { x = x, y = y, z = z } end
 dofile('shared/access.lua')
 dofile('shared/schema.lua')

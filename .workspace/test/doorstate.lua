@@ -1,4 +1,4 @@
-local H = dofile('test/kora_core_test.lua')('harness.lua')
+local H = dofile('.workspace/test/kora_core_test.lua')('harness.lua')
 local vectorMeta = {}
 vectorMeta.__sub = function(a, b) return setmetatable({ x = a.x - b.x, y = a.y - b.y, z = a.z - b.z }, vectorMeta) end
 vectorMeta.__len = function(a) return math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z) end

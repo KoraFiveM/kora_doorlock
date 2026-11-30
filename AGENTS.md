@@ -1,6 +1,6 @@
 # kora_doorlock agent guide
 
-`kora_doorlock` is a server-authoritative Kora door lock resource with an in-game creator, built on `kora_lib`. Layout: `fxmanifest.lua`, `config.lua`, `shared/schema.lua` (door validation) and `shared/access.lua` (pure access rules), `client/main.lua` (door system, prompt, keybind, lockpick) and `client/creator.lua` (creator UI), `server/main.lua` (authority, callbacks, commands, exports, persistence) and `server/tables.lua` (schema), `locales/`, `test/` (offline Lua tests) and `tests/` (kora_qa feature files).
+`kora_doorlock` is a server-authoritative Kora door lock resource with an in-game creator, built on `kora_lib`. Layout: `fxmanifest.lua`, `config.lua`, `shared/schema.lua` (door validation) and `shared/access.lua` (pure access rules), `client/main.lua` (door system, prompt, keybind, lockpick) and `client/creator.lua` (creator UI), `server/main.lua` (authority, callbacks, commands, exports, persistence) and `server/tables.lua` (schema), `locales/`, `.workspace/test/` (offline Lua tests) and `tests/` (kora_qa feature files).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 
