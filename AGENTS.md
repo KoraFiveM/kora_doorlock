@@ -1,6 +1,6 @@
 # kora_doorlock agent guide
 
-`kora_doorlock` is a server-authoritative Kora door lock resource with an in-game creator, built on `kora_lib`. Layout: `fxmanifest.lua`, `config.lua`, `shared/schema.lua` (door validation) and `shared/access.lua` (pure access rules), `client/main.lua` (door system, prompt, keybind, lockpick) and `client/creator.lua` (creator UI), `server/main.lua` (authority, callbacks, commands, exports, persistence) and `server/tables.lua` (schema), `locales/`, `.workspace/test/` (offline Lua tests) and `.workspace/qa/` (kora_qa feature files).
+`kora_doorlock` is a server-authoritative Kora door lock resource with an in-game creator, built on `kora_lib`. Layout: `fxmanifest.lua`, `config.lua`, `shared/schema.lua` (door validation) and `shared/access.lua` (pure access rules), `client/main.lua` (door system, prompt, keybind, lockpick) and `client/creator.lua` (creator UI), `server/main.lua` (authority, callbacks, commands, exports, persistence) and `server/tables.lua` (schema), `locales/`, `.workspace/test/` (offline Lua tests).
 
 ## Documentation
 
@@ -10,7 +10,7 @@ When you add, change, or remove a feature, config option, command, export, event
 
 Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`/`slug`), relative links only between docs pages, assets inside `.workspace/docs/`, fenced code blocks with a language, and no raw `<`, `>`, `{`, `}` outside code (pages are parsed as MDX). The release version comes from `fxmanifest.lua`'s `version` field.
 
-Docs live in `.workspace/docs/`, kora_qa scenarios in `.workspace/qa/` (`qa_feature '.workspace/qa/*.feature'`), internal notes in `.workspace/notes/`. Release notes live in `.workspace/patchnotes.md` and `.workspace/CHANGELOG.md`; the server version check is `server/kora_versioncheck.lua`, and the optional FFT hooks are `client/fft_hooks.lua` and `server/fft_hooks_server.lua` where present.
+Docs live in `.workspace/docs/`, internal notes in `.workspace/notes/`. Release notes live in `.workspace/patchnotes.md` and `.workspace/CHANGELOG.md`; the server version check is `server/kora_versioncheck.lua`, and the optional FFT hooks are `client/fft_hooks.lua` and `server/fft_hooks_server.lua` where present.
 
 ## Shared contribution standards
 
