@@ -39,8 +39,20 @@ Config.DrawTextUI = true
 -- true: it includes the door label (e.g. "Unlock MRPD-F1-ChiefOffice"). The admin menu always shows the label.
 Config.ShowDoorNameInPrompt = false
 Config.DrawSprite = {
-    unlocked = { dict = 'mpsafecracking', name = 'lock_open', width = 0.018, height = 0.018, color = { 255, 255, 255, 100 } },
-    locked = { dict = 'mpsafecracking', name = 'lock_closed', width = 0.018, height = 0.018, color = { 255, 255, 255, 100 } },
+    unlocked = {
+        dict = 'mpsafecracking',
+        name = 'lock_open',
+        width = 0.018,
+        height = 0.018,
+        color = { 255, 255, 255, 100 },
+    },
+    locked = {
+        dict = 'mpsafecracking',
+        name = 'lock_closed',
+        width = 0.018,
+        height = 0.018,
+        color = { 255, 255, 255, 100 },
+    },
 }
 -- DrawSpriteCentered puts the lock icon on the middle of a single door (from its model size) instead of its
 -- hinge; DrawSpriteOffset then shifts it in world metres (x, y, z) if a particular style needs nudging.
@@ -71,7 +83,8 @@ Config.DefaultSounds = {
 Config.IgnoreVehicleDoorSounds = true
 Config.VehicleSoundSets = { PI_Menu_Sounds = true, Vehicle_Alarm_Sounds = true, ALARMS = true }
 -- Per-door sound names ignored regardless of sound set (case-insensitive), e.g. key fob / alarm sounds.
-Config.VehicleSoundNames = { Remote_Control_Open = true, Remote_Control_Close = true, Remote_Control_Fail = true, Car_Alarm = true }
+Config.VehicleSoundNames =
+    { Remote_Control_Open = true, Remote_Control_Close = true, Remote_Control_Fail = true, Car_Alarm = true }
 
 -- Opens the AppShell management dashboard. This is restricted to players with
 -- the configured kora_lib permission; it is intentionally separate from normal
@@ -88,11 +101,10 @@ if Kora and Kora.config and Kora.config.adopt then
         label = 'Authored doors',
         description = 'Defines permanent door IDs and their authored access, model, coordinate, lock, sound, and optional auto-lock settings. Each row key is the stable door ID and each value is a JSON object. In-game database edits override these defaults; verify model hashes and coordinates before restarting kora_doorlock.',
     })
-    Config.DefaultAutoLock = Kora.config.optional(Config.DefaultAutoLock,
-        Kora.config.integer(0, { min = 0 }), {
-            label = 'Default automatic lock delay',
-            description = 'Optionally sets the default number of milliseconds an unlocked door waits before locking itself. Leave this unset to disable automatic locking unless an individual door supplies its own autoLock value.',
-        })
+    Config.DefaultAutoLock = Kora.config.optional(Config.DefaultAutoLock, Kora.config.integer(0, { min = 0 }), {
+        label = 'Default automatic lock delay',
+        description = 'Optionally sets the default number of milliseconds an unlocked door waits before locking itself. Leave this unset to disable automatic locking unless an individual door supplies its own autoLock value.',
+    })
     Config.lockpickRateLimit = Kora.config.object({
         max = Kora.config.integer(Config.lockpickRateLimit.max, {
             min = 1,
@@ -102,7 +114,7 @@ if Kora and Kora.config and Kora.config.adopt then
         window = Kora.config.integer(Config.lockpickRateLimit.window, {
             min = 1,
             label = 'Lockpick rate-limit window',
-            description = 'Sets the rolling window in milliseconds used to count one player\'s lockpick starts.',
+            description = "Sets the rolling window in milliseconds used to count one player's lockpick starts.",
         }),
     }, { advanced = true })
     Config.UnrestrictedDoorsOpenToAll = Kora.config.boolean(Config.UnrestrictedDoorsOpenToAll, {
@@ -111,7 +123,7 @@ if Kora and Kora.config and Kora.config.adopt then
     })
     Config.AdminsBypassDoorAccess = Kora.config.boolean(Config.AdminsBypassDoorAccess, {
         label = 'Admins can use every door',
-        description = 'When off (recommended), the admin permission that opens the /doorlocks menu does not let a player lock or unlock doors with E: they need the door\'s job, character, key item, passcode or door ACE like everyone else, and can still change any door from the /doorlocks menu. Turn on to let admins use every door with E. Applies the next time someone uses a door.',
+        description = "When off (recommended), the admin permission that opens the /doorlocks menu does not let a player lock or unlock doors with E: they need the door's job, character, key item, passcode or door ACE like everyone else, and can still change any door from the /doorlocks menu. Turn on to let admins use every door with E. Applies the next time someone uses a door.",
     })
     Config.DoorAceExactOnly = Kora.config.boolean(Config.DoorAceExactOnly, {
         label = 'Door ACEs match doorlock.<id> only',

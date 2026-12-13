@@ -45,7 +45,7 @@ return {
     category_doors_empty = 'Nog geen deuren. Druk op Deuren plaatsen: de volgende wordt %{id}.',
     category_help = 'Alleen om deuren te ordenen. Het verandert nooit wie de deur kan openen, en de deur-ID blijft gelijk.',
     category_name = 'Categorienaam',
-    category_name_help = 'Deuren heten %{id}-1, %{id}-2 ... Het hernoemen van de categorie verandert de ID\'s van reeds geplaatste deuren niet.',
+    category_name_help = "Deuren heten %{id}-1, %{id}-2 ... Het hernoemen van de categorie verandert de ID's van reeds geplaatste deuren niet.",
     category_new = 'Nieuwe categorie maken',
     category_new_help = 'Bijvoorbeeld een gebouw: "Mission Row PD". De deuren heten mission-row-pd-1, mission-row-pd-2 ...',
     category_new_title = 'Nieuwe categorie',
