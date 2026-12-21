@@ -33,4 +33,3 @@
 ---@field lockSoundSet? string
 ---@field unlockSound? string
 ---@field unlockSoundSet? string
-

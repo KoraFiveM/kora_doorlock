@@ -7,12 +7,16 @@ DoorlockAccess = DoorlockAccess or {}
 ---@param groups table?
 ---@return boolean
 function DoorlockAccess.matchesGroup(player, groups)
-    if type(player) ~= 'table' or type(groups) ~= 'table' then return false end
+    if type(player) ~= 'table' or type(groups) ~= 'table' then
+        return false
+    end
     for name, minimumGrade in pairs(groups) do
         for _, role in ipairs({ player.job, player.gang }) do
             if type(role) == 'table' and role.name == name then
                 local grade = type(role.grade) == 'table' and role.grade.level or role.grade or role.gradeLevel
-                if (tonumber(grade) or 0) >= (tonumber(minimumGrade) or 0) then return true end
+                if (tonumber(grade) or 0) >= (tonumber(minimumGrade) or 0) then
+                    return true
+                end
             end
         end
     end
@@ -23,10 +27,18 @@ end
 ---@param characters table?
 ---@return boolean
 function DoorlockAccess.matchesCharacter(player, characters)
-    if type(player) ~= 'table' or type(characters) ~= 'table' then return false end
+    if type(player) ~= 'table' or type(characters) ~= 'table' then
+        return false
+    end
     local citizenId = tostring(player.citizenid or player.charid or '')
-    if citizenId == '' then return false end
-    for _, character in ipairs(characters) do if tostring(character) == citizenId then return true end end
+    if citizenId == '' then
+        return false
+    end
+    for _, character in ipairs(characters) do
+        if tostring(character) == citizenId then
+            return true
+        end
+    end
     return false
 end
 
@@ -45,7 +57,11 @@ end
 ---@param openWhenUnrestricted boolean?
 ---@return boolean
 function DoorlockAccess.decide(facts, openWhenUnrestricted)
-    if facts.admin == true or facts.ace == true then return true end
-    if facts.character == true or facts.group == true or facts.item == true then return true end
+    if facts.admin == true or facts.ace == true then
+        return true
+    end
+    if facts.character == true or facts.group == true or facts.item == true then
+        return true
+    end
     return facts.restricted ~= true and openWhenUnrestricted == true
 end
